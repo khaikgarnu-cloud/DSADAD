@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Will You Be My Valentine?</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      body {
+        font-family:
+          -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu,
+          Cantarell, sans-serif;
+        background: linear-gradient(135deg, #ffeef8 0%, #ffe0e9 100%);
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 20px;
+      }
+      .container {
+        background: white;
+        border-radius: 30px;
+        padding: 50px;
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        text-align: center;
+        max-width: 500px;
+        width: 100%;
+        position: relative;
+        min-height: 600px;
+      }
+      h1 {
+        color: #d84a6f;
+        font-size: 2em;
+        margin-bottom: 20px;
+        font-weight: 600;
+      }
+      .heart {
+        font-size: 3em;
+        display: block;
+        margin: 20px 0;
+        color: #d84a6f;
+      }
+      .question {
+        font-size: 1.4em;
+        color: #333;
+        margin: 30px 0;
+        font-weight: 500;
+      }
+      .buttons {
+        display: flex;
+        gap: 20px;
+        justify-content: center;
+        margin-top: 30px;
+      }
+      button {
+        padding: 12px 35px;
+        font-size: 1.1em;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+        font-weight: 500;
+        transition: all 0.3s;
+        font-family: inherit;
+      }
+      .yes-btn {
+        background: #d84a6f;
+        color: white;
+      }
+      .yes-btn:hover {
+        background: #c23d5f;
+        transform: scale(1.05);
+      }
+      .no-btn {
+        background: #666;
+        color: white;
+        position: relative;
+      }
+      .no-btn:hover {
+        background: #333;
+      }
+      .sad-cat {
+        max-width: 280px;
+        margin: 20px auto;
+        border-radius: 15px;
+        display: block;
+      }
+      .success-message {
+        display: none;
+        animation: fadeIn 1s;
+      }
+      .meme-container {
+        display: none;
+        animation: fadeIn 1s;
+      }
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      .meme-img {
+        max-width: 100%;
+        border-radius: 15px;
+        margin: 20px 0;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+      }
+      .sad-text {
+        font-size: 1.2em;
+        color: #666;
+        margin: 20px 0;
+      }
+      .confetti {
+        position: fixed;
+        width: 10px;
+        height: 10px;
+        background: #d84a6f;
+        position: absolute;
+        animation: confetti-fall 3s linear;
+      }
+      @keyframes confetti-fall {
+        to {
+          transform: translateY(100vh) rotate(360deg);
+          opacity: 0;
+        }
+      }
+      .yay {
+        font-size: 2.5em;
+        color: #d84a6f;
+        margin: 20px 0;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <div id="question-screen">
+        <h1>Happy Valentine's Day!</h1>
+        <p class="question">Will you be my Valentine?</p>
+        <img
+          src="sad-cat-cat.gif"
+          alt="Sad cat"
+          class="sad-cat"
+          id="sad-cat"
+          style="display: none"
+        />
+        <p
+          id="pleading-text"
+          style="
+            display: none;
+            font-size: 1.3em;
+            color: #d84a6f;
+            margin: 15px 0;
+            font-weight: 500;
+          "
+        >
+          Why don't you love me?
+        </p>
+        <div class="buttons">
+          <button class="yes-btn" onclick="sayYes()">Yes</button>
+          <button
+            class="no-btn"
+            id="no-btn"
+            onmouseover="moveButton()"
+            onclick="showPleading()"
+          >
+            No
+          </button>
+        </div>
+      </div>
+      <div id="success-screen" class="success-message">
+        <div class="yay">Yay!</div>
+        <h1>You made me the happiest!</h1>
+        <p class="question">Can't wait for our Valentine's Day!</p>
+      </div>
+      <div id="loop-screen" class="meme-container">
+        <h1 id="sad-title">Why don't you love me?</h1>
+        <img
+          src="https://i.imgflip.com/2hgfw.jpg"
+          alt="Sad crying cat"
+          class="meme-img"
+        />
+        <p class="sad-text" id="plea-text">Please? I'll be really nice!</p>
+        <div class="buttons">
+          <button class="yes-btn" onclick="sayYes()">Okay Fine, Yes</button>
+          <button class="no-btn" onclick="keepAsking()">Still No</button>
+        </div>
+      </div>
+    </div>
+    <script>
+      let attempts = 0;
+      const sadCat = document.getElementById("sad-cat");
+      const pleadingText = document.getElementById("pleading-text");
+      const noBtn = document.getElementById("no-btn");
+
+      const messages = [
+        "Why don't you love me?",
+        "Shubu please",
+        "I'll be the best Valentine ever!",
+        "Yesto garna ta bhaena hai",
+        "U dont wuvv me?",
+        "Hya ho aile",
+        "Meowwww please",
+        "Just say yes already!",
+      ];
+
+      function moveButton() {
+        attempts++;
+        sadCat.style.display = "block";
+        pleadingText.style.display = "block";
+
+        const container = document.querySelector(".container");
+        const maxX = container.offsetWidth - noBtn.offsetWidth - 100;
+        const maxY = container.offsetHeight - noBtn.offsetHeight - 100;
+
+        const randomX = Math.random() * maxX;
+        const randomY = Math.random() * maxY;
+
+        noBtn.style.position = "absolute";
+        noBtn.style.left = randomX + "px";
+        noBtn.style.top = randomY + "px";
+
+        // Loop through messages using modulo operator
+        pleadingText.textContent = messages[(attempts - 1) % messages.length];
+      }
+
+      function showPleading() {
+        moveButton();
+      }
+
+      function sayYes() {
+        document.getElementById("question-screen").style.display = "none";
+        document.getElementById("success-screen").style.display = "block";
+        createConfetti();
+      }
+
+      function sayNo() {
+        document.getElementById("question-screen").style.display = "none";
+        document.getElementById("meme-screen").style.display = "block";
+      }
+
+      function createConfetti() {
+        for (let i = 0; i < 100; i++) {
+          setTimeout(() => {
+            const confetti = document.createElement("div");
+            confetti.className = "confetti";
+            confetti.style.left = Math.random() * 100 + "%";
+            confetti.style.background = [
+              "#d84a6f",
+              "#e91e63",
+              "#f48fb1",
+              "#f06292",
+              "#ec407a",
+            ][Math.floor(Math.random() * 5)];
+            confetti.style.animationDelay = Math.random() * 3 + "s";
+            document.body.appendChild(confetti);
+            setTimeout(() => confetti.remove(), 3000);
+          }, i * 30);
+        }
+      }
+    </script>
+  </body>
+</html>
